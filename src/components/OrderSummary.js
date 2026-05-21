@@ -2,20 +2,29 @@ import React, { useState } from 'react';
 import '../styles/OrderSummary.css';
 
 const OrderSummary = () => {
-  const [couponCode, setCouponCode] = useState('');
-  const [appliedCoupon, setAppliedCoupon] = useState('ANNUAL$50');
+  const [couponInput, setCouponInput] = useState('');
+  const [selectedCoupon, setSelectedCoupon] = useState('WELCOME20');
+  const [appliedCoupon, setAppliedCoupon] = useState('WELCOME20');
 
-  const subtotal = 14998.00;
-  const taxRate = 0.18; // 18% GST
-  const tax = subtotal * taxRate;
+  const walletBalance = 500.0;
+  const subtotal = 14999.0;
+  const tax = 1079.64; // as per design screenshot
   const totalDue = subtotal + tax;
 
-  const handleApplyCoupon = () => {
-    if (couponCode.trim()) {
-      setAppliedCoupon(couponCode);
-      setCouponCode('');
-      console.log('Coupon applied:', couponCode);
+  const coupons = [
+    { code: 'WELCOME20', desc: '20% off on your first month' },
+    { code: 'ANNUAL50', desc: '50% off on annual plans' },
+  ];
+
+  const handleApplyInputCoupon = () => {
+    if (couponInput.trim()) {
+      setAppliedCoupon(couponInput.trim());
+      setCouponInput('');
     }
+  };
+
+  const handleApplySelectedCoupon = () => {
+    setAppliedCoupon(selectedCoupon);
   };
 
   const handleRemoveCoupon = () => {
@@ -38,32 +47,63 @@ const OrderSummary = () => {
         </div>
 
         <div className="wallet-section">
-          <div className="wallet-header">
-            <svg className="wallet-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 10h18M7 15h10M7 19h10M5 3h14c1.105 0 2 .895 2 2v14c0 1.105-.895 2-2 2H5c-1.105 0-2-.895-2-2V5c0-1.105.895-2 2-2z" />
-            </svg>
-            <span className="wallet-title">Wallet Balance</span>
+          <div>
+            <div className="wallet-title">Wallet Balance</div>
+            <div className="wallet-amount">₹{walletBalance.toFixed(2)} available</div>
           </div>
-          <div className="wallet-avatar">T</div>
+          <button className="wallet-apply">Apply</button>
         </div>
 
-        <div className="coupon-section">
-          <div className="apply-coupon-label">Apply Coupon</div>
-          <button className="btn-apply-coupon">♦ Apply Coupon</button>
-          <input
-            type="text"
-            className="coupon-input"
-            placeholder="Enter coupon code"
-            value={couponCode}
-            onChange={(e) => setCouponCode(e.target.value)}
-          />
+        <div className="coupon-card">
+          <div className="coupon-header">
+            <div className="coupon-title">Apply Coupon</div>
+            <div className="coupon-toggle">▾</div>
+          </div>
+
+          <div className="coupon-body">
+            <div className="coupon-input-row">
+              <input
+                type="text"
+                className="coupon-input"
+                placeholder="Enter coupon code"
+                value={couponInput}
+                onChange={(e) => setCouponInput(e.target.value)}
+              />
+              <button className="btn-apply-inline" onClick={handleApplyInputCoupon}>Apply</button>
+            </div>
+
+            <div className="coupon-options">
+              {coupons.map((c) => (
+                <label
+                  key={c.code}
+                  className={"coupon-option " + (selectedCoupon === c.code ? 'selected' : '')}
+                >
+                  <input
+                    type="radio"
+                    name="coupon"
+                    value={c.code}
+                    checked={selectedCoupon === c.code}
+                    onChange={() => setSelectedCoupon(c.code)}
+                  />
+                  <div className="coupon-meta">
+                    <div className="coupon-code">{c.code}</div>
+                    <div className="coupon-desc">{c.desc}</div>
+                  </div>
+                </label>
+              ))}
+
+              <div className="coupon-actions-row">
+                <button className="btn-apply-selected" onClick={handleApplySelectedCoupon}>Apply</button>
+              </div>
+            </div>
+          </div>
         </div>
 
         {appliedCoupon && (
           <div className="applied-coupon">
             <div className="coupon-info">
               <span className="coupon-code">{appliedCoupon}</span>
-              <span className="coupon-desc">0% off on all annual plan</span>
+              <span className="coupon-desc">{coupons.find(x=>x.code===appliedCoupon)?.desc || 'Applied coupon'}</span>
             </div>
             <button className="remove-coupon" onClick={handleRemoveCoupon}>×</button>
           </div>

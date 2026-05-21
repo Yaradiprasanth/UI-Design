@@ -122,6 +122,121 @@
   font-size: 18px;
 }
 
+.wallet-amount {
+  font-size: 13px;
+  color: #666;
+  margin-top: 4px;
+}
+
+.wallet-apply {
+  padding: 8px 12px;
+  background-color: white;
+  border: 1px solid #d0e1ff;
+  color: #0b66ff;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Coupon Card */
+.coupon-card {
+  background: #ffffff;
+  border: 1px solid #e6e9ee;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 16px;
+}
+
+.coupon-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #f0f0f3;
+}
+
+.coupon-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+.coupon-body {
+  padding-top: 12px;
+}
+
+.coupon-input-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.btn-apply-inline {
+  padding: 8px 12px;
+  background: #fff;
+  border: 1px solid #d0d0d0;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.coupon-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.coupon-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid #f0f0f3;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.coupon-option input[type="radio"] {
+  width: 18px;
+  height: 18px;
+}
+
+.coupon-option .coupon-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.coupon-option .coupon-code {
+  font-weight: 700;
+  color: #222;
+}
+
+.coupon-option .coupon-desc {
+  font-size: 12px;
+  color: #666;
+}
+
+.coupon-option.selected {
+  border: 1px solid #0b66ff;
+  box-shadow: 0 0 0 4px rgba(11, 102, 255, 0.06);
+}
+
+.coupon-actions-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.btn-apply-selected {
+  padding: 8px 14px;
+  background: #0b66ff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
 /* Coupon Section */
 .coupon-section {
   margin-bottom: 20px;
