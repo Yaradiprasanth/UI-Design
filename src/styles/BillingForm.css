@@ -1,0 +1,183 @@
+/* BillingForm.css - Billing Form Styles */
+.billing-form-container {
+  background-color: white;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e0e0e0;
+}
+
+.back-link {
+  margin-bottom: 20px;
+  cursor: pointer;
+}
+
+.back-link span {
+  color: #666;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 0.2s;
+}
+
+.back-link span:hover {
+  color: #333;
+}
+
+.form-section h2 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 24px;
+}
+
+.form-group-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 16px;
+  text-transform: capitalize;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.form-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-column label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #666;
+  margin-bottom: 6px;
+}
+
+.form-column input,
+.form-column select {
+  padding: 10px 12px;
+  border: 1px solid #d0d0d0;
+  border-radius: 4px;
+  font-size: 13px;
+  color: #333;
+  background-color: #fff;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.form-column input::placeholder,
+.form-column select {
+  color: #999;
+}
+
+.form-column input:focus,
+.form-column select:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+.form-column input:hover,
+.form-column select:hover {
+  border-color: #b0b0b0;
+}
+
+/* Form Actions */
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 28px;
+  justify-content: flex-end;
+}
+
+.btn-cancel,
+.btn-save {
+  padding: 10px 24px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+}
+
+.btn-cancel {
+  background-color: white;
+  color: #333;
+  border: 1px solid #d0d0d0;
+}
+
+.btn-cancel:hover {
+  background-color: #f9f9f9;
+  border-color: #b0b0b0;
+}
+
+.btn-save {
+  background-color: #007bff;
+  color: white;
+}
+
+.btn-save:hover {
+  background-color: #0056b3;
+}
+
+.btn-save:active {
+  transform: scale(0.98);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .billing-form-container {
+    padding: 16px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .form-section h2 {
+    font-size: 16px;
+    margin-bottom: 16px;
+  }
+
+  .form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .btn-cancel,
+  .btn-save {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .billing-form-container {
+    padding: 12px;
+    border-radius: 4px;
+  }
+
+  .form-section h2 {
+    font-size: 14px;
+  }
+
+  .form-group-title {
+    font-size: 13px;
+  }
+
+  .form-column label {
+    font-size: 12px;
+  }
+
+  .form-column input,
+  .form-column select {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+}
