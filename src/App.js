@@ -1,11 +1,26 @@
-import React from 'react';
+import React, { useState } from 'react';
 import './styles/App.css';
 import BillingForm from './components/BillingForm';
 import OrderSummary from './components/OrderSummary';
 
 function App() {
+  const [searchQuery, setSearchQuery] = useState('');
+
   return (
     <div className="app-container">
+      <div className="search-bar-section">
+        <div className="search-bar">
+          <input
+            type="text"
+            className="search-input"
+            placeholder="Find influencers to collaborate with"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+          />
+          <span className="search-icon">🔍</span>
+        </div>
+      </div>
+
       <div className="page-header">
         <div className="header-left">
           <div className="logo">⚙</div>
